@@ -8,18 +8,21 @@ export default function Tickets() {
 
   const token = localStorage.getItem("token");
 
-  const fetchTickets = async () => {
-    try {
-      const res = await fetch(`${import.meta.env.VITE_SERVER_URL}/tickets`, {
-        headers: { Authorization: `Bearer ${token}` },
-        method: "GET",
-      });
-      const data = await res.json();
-      setTickets(data.tickets || []);
-    } catch (err) {
-      console.error("Failed to fetch tickets:", err);
-    }
-  };
+ const fetchTickets = async () => {
+  try {
+    const res = await fetch(`${import.meta.env.VITE_SERVER_URL}/tickets`, {
+      headers: { Authorization: `Bearer ${token}` },
+      method: "GET",
+    });
+
+    const data = await res.json(); 
+    setTickets(data || []);    
+
+  } catch (err) {
+    console.error("Failed to fetch tickets:", err);
+  }
+};
+
 
   useEffect(() => {
     fetchTickets();
